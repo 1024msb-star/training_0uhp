@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding the Semiconductor Industry | WISE Control Distributor Training</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --navy: #0B1F3A;
+    --navy-deep: #071527;
+    --panel: #F4F6F8;
+    --panel-2: #E7EBEF;
+    --line: #C7CFDA;
+    --cyan: #00A9BE;
+    --cyan-deep: #067D8C;
+    --amber: #F2A63B;
+    --red: #E31E24;
+    --ink: #10151F;
+    --ink-soft: #55606E;
+    --white: #FFFFFF;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans KR', sans-serif;
+    color:var(--ink);
+    background:var(--panel);
+    line-height:1.6;
+  }
+  .disp{font-family:'Space Grotesk','Noto Sans KR',sans-serif;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+
+  /* ===== Top navigation bar ===== */
+  .stagebar{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:center;
+    gap:0; background:rgba(11,31,58,0.96); backdrop-filter:blur(6px);
+    padding:0 20px; height:56px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .stagebar .brand{
+    position:absolute; left:20px; color:var(--white);
+    font-family:'Space Grotesk'; font-weight:700; font-size:14px;
+    letter-spacing:0.06em;
+  }
+  .stagebar .brand span{color:var(--red);}
+  .stage-list{display:flex; gap:6px;}
+  .stage-item{
+    display:flex; align-items:center; gap:8px;
+    padding:8px 14px; border-radius:20px; cursor:pointer;
+    color:rgba(255,255,255,0.5); font-size:13px; transition:all .25s;
+    text-decoration:none;
+  }
+  .stage-item .num{
+    font-family:'IBM Plex Mono'; font-size:11px;
+    width:20px; height:20px; border-radius:50%;
+    border:1px solid rgba(255,255,255,0.3);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .stage-item.active{color:var(--white); background:rgba(255,255,255,0.08);}
+  .stage-item.active .num{background:var(--cyan); border-color:var(--cyan); color:var(--navy-deep); font-weight:700;}
+  @media(max-width:820px){ .stage-item .label{display:none;} .stagebar .brand{display:none;} }
+
+  section{ padding:120px 8vw 90px; position:relative; }
+
+  /* ===== HERO ===== */
+  .hero{
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(0,169,190,0.35), transparent 60%),
+      linear-gradient(180deg, var(--navy-deep), var(--navy) 60%, var(--navy-deep));
+    color:var(--white);
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    padding-top:56px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono'; font-size:14px; letter-spacing:0.14em;
+    color:var(--cyan); text-transform:uppercase; margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:var(--cyan);}
+  .hero h1{
+    font-size:clamp(38px,6vw,76px); font-weight:700; letter-spacing:-0.02em;
+    max-width:16em; line-height:1.15;
+  }
+  .hero h1 em{font-style:normal; color:var(--cyan);}
+  .hero .lead{
+    margin-top:28px; max-width:680px; font-size:19px; color:rgba(255,255,255,0.72);
+    font-weight:400;
+  }
+  .blufp{
+    margin-top:36px; max-width:760px; padding:22px 26px;
+    background:rgba(255,255,255,0.06); border-left:3px solid var(--cyan);
+    border-radius:4px; font-size:18px; color:var(--white); font-weight:500;
+  }
+  .blufp b{color:var(--cyan);}
+  .hero-meta{
+    margin-top:56px; display:flex; gap:36px; flex-wrap:wrap;
+    font-family:'IBM Plex Mono'; font-size:13px; color:rgba(255,255,255,0.45);
+  }
+  .hero-meta div span{display:block; color:var(--white); font-size:16px; margin-top:4px;}
+
+  /* ===== Shared section header ===== */
+  .kicker{
+    font-family:'IBM Plex Mono'; font-size:14px; color:var(--cyan-deep);
+    letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px;
+  }
+  h2.sec-title{
+    font-family:'Space Grotesk'; font-size:clamp(26px,3.4vw,40px);
+    font-weight:700; color:var(--navy); letter-spacing:-0.01em; max-width:14em;
+  }
+  .bluf{
+    margin-top:20px; max-width:820px; font-size:19px; color:var(--ink);
+    font-weight:500; padding:18px 22px; background:var(--white);
+    border-left:3px solid var(--red); border-radius:4px;
+  }
+  .bluf b{color:var(--red);}
+
+  /* ===== SECTION 1: What is a semiconductor ===== */
+  .sec1{background:var(--panel);}
+  .spectrum-wrap{margin-top:56px;}
+  .spectrum-labels{display:flex; justify-content:space-between; max-width:900px; margin:0 auto 10px;}
+  .spectrum-labels div{font-family:'Space Grotesk'; font-weight:600; font-size:17px; color:var(--navy);}
+  .material-row{display:flex; justify-content:space-between; max-width:900px; margin:6px auto 22px; gap:20px;}
+  .material-card{
+    flex:1; background:var(--white); border:1px solid var(--line); border-radius:10px;
+    padding:20px 16px; text-align:center;
+  }
+  .material-card .name{font-weight:700; font-size:17px; margin-top:10px;}
+  .material-card .sub{font-size:14.5px; color:var(--ink-soft); margin-top:4px;}
+
+  .func-grid{
+    margin-top:64px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+  }
+  @media(max-width:900px){.func-grid{grid-template-columns:repeat(2,1fr);}}
+  .func-card{
+    background:var(--white); border:1px solid var(--line); border-radius:10px; padding:22px;
+  }
+  .func-card .tag{
+    font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--white); background:var(--navy);
+    display:inline-block; padding:3px 8px; border-radius:4px; margin-bottom:12px;
+  }
+  .func-card h4{font-family:'Space Grotesk'; font-size:19px; color:var(--navy); margin-bottom:6px;}
+  .func-card p{font-size:15px; color:var(--ink-soft);}
+
+  .bridge-line{
+    margin-top:56px; padding:22px 26px; background:var(--navy); color:var(--white);
+    border-radius:10px; font-size:15.5px; max-width:820px;
+  }
+  .bridge-line b{color:var(--cyan);}
+
+  /* ===== SECTION 2: Ecosystem flow ===== */
+  .sec2{background:var(--white); color:var(--ink);}
+  .sec2 .kicker{color:var(--cyan-deep);}
+  .sec2 h2.sec-title{color:var(--navy);}
+
+  .flow-caption{margin-top:52px; font-size:13px; color:rgba(255,255,255,0.5); max-width:760px;}
+  .flow-legend{display:flex; gap:22px; margin-top:18px; flex-wrap:wrap;}
+  .legend-item{display:flex; align-items:center; gap:8px; font-size:12.5px; color:rgba(255,255,255,0.75);}
+  .legend-dot{width:10px;height:10px;border-radius:50%;}
+
+  /* ===== SECTION 3: Industry structure ===== */
+  .sec3{background:var(--panel);}
+  .struct-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:52px;}
+  @media(max-width:900px){.struct-grid{grid-template-columns:repeat(2,1fr);}}
+  .struct-card{
+    background:var(--white); border:1px solid var(--line); border-radius:12px; padding:22px 18px;
+    position:relative; overflow:hidden;
+  }
+  .struct-card.target{border:2px solid var(--red);}
+  .struct-card .badge{
+    position:absolute; top:14px; right:14px; font-family:'IBM Plex Mono'; font-size:10px;
+    background:var(--red); color:var(--white); padding:3px 8px; border-radius:20px; letter-spacing:0.04em;
+  }
+  .struct-card .icon{width:44px;height:44px; margin-bottom:14px;}
+  .struct-card h4{font-family:'Space Grotesk'; font-size:20px; color:var(--navy);}
+  .struct-card .role{font-size:14.5px; color:var(--ink-soft); margin:6px 0 12px;}
+  .struct-card .brands{font-family:'IBM Plex Mono'; font-size:13px; color:var(--navy); line-height:1.9;}
+
+  /* ===== SECTION 2: Ecosystem Flow cards ===== */
+  .eco-intro{
+    margin-top:20px; max-width:900px; font-size:19px; color:var(--ink-soft); line-height:1.65;
+  }
+  .eco-grid{display:grid; grid-template-columns:1fr; gap:28px; margin-top:44px;}
+  .eco-card{
+    background:var(--white); border:1px solid var(--line);
+    border-left:7px solid var(--cyan);
+    border-radius:16px; padding:36px 40px;
+    box-shadow:0 2px 10px rgba(11,31,58,0.06);
+  }
+  .eco-card.c2{border-left-color:var(--amber);}
+  .eco-card.c3{border-left-color:var(--red);}
+
+  .eco-head{
+    display:flex; align-items:center; gap:18px; margin-bottom:26px;
+    padding-bottom:22px; border-bottom:1px solid var(--line);
+  }
+  .eco-num{
+    width:54px; height:54px; border-radius:12px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk'; font-weight:700; font-size:24px;
+    background:var(--cyan); color:var(--white);
+  }
+  .eco-card.c2 .eco-num{background:var(--amber); color:var(--navy-deep);}
+  .eco-card.c3 .eco-num{background:var(--red); color:var(--white);}
+  .eco-step-label{
+    font-family:'IBM Plex Mono'; font-size:13px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--cyan-deep); font-weight:600; margin-bottom:6px;
+  }
+  .eco-card.c2 .eco-step-label{color:#B5760E;}
+  .eco-card.c3 .eco-step-label{color:var(--red);}
+  .eco-head h4{font-family:'Space Grotesk'; font-size:27px; font-weight:700; color:var(--navy); line-height:1.3;}
+
+  .eco-chain{display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin-bottom:26px;}
+  .eco-grid-2x2{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:26px;}
+  @media(max-width:700px){.eco-grid-2x2{grid-template-columns:1fr;} .eco-chain{flex-direction:column;} .eco-arrow{transform:rotate(90deg); justify-content:center;}}
+  .eco-box{
+    flex:1; min-width:130px; background:var(--panel); border:1px solid var(--line);
+    border-top:3px solid var(--cyan);
+    border-radius:10px; padding:16px 16px;
+  }
+  .eco-card.c2 .eco-box{border-top-color:var(--amber);}
+  .eco-card.c3 .eco-box{border-top-color:var(--red);}
+  .eco-box b{display:block; font-family:'Space Grotesk'; font-size:18px; color:var(--navy); margin-bottom:6px;}
+  .eco-box span{font-size:14px; color:var(--ink-soft); line-height:1.5;}
+  .eco-arrow{display:flex; align-items:center; color:var(--line); font-size:22px; font-weight:700;}
+
+  .eco-text{font-size:18px; color:var(--ink); margin-bottom:26px; line-height:1.65;}
+
+  .eco-callout{
+    background:rgba(0,169,190,0.08); border:1px solid rgba(0,169,190,0.28); border-left:5px solid var(--cyan);
+    border-radius:10px; padding:22px 24px; font-size:17px; color:var(--ink); line-height:1.65;
+  }
+  .eco-callout b{display:block; color:var(--cyan-deep); font-size:17px; margin-bottom:8px;}
+  .eco-card.c2 .eco-callout{background:rgba(242,166,59,0.1); border-color:rgba(242,166,59,0.32); border-left-color:var(--amber);}
+  .eco-card.c2 .eco-callout b{color:#B5760E;}
+  .eco-callout.final{background:rgba(63,169,107,0.12); border-color:rgba(63,169,107,0.35); border-left-color:#2E9B5F;}
+  .eco-callout.final b{color:#2E9B5F;}
+
+  footer{
+    background:var(--navy-deep); color:rgba(255,255,255,0.4); text-align:center;
+    padding:26px; font-size:12px; font-family:'IBM Plex Mono';
+  }
+
+  .fade-in{opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease;}
+  .fade-in.show{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav class="stagebar">
+  <div class="brand">WISE<span>CONTROL</span></div>
+  <div class="stage-list">
+    <a class="stage-item" data-target="sec1" href="#sec1"><span class="num">01</span><span class="label">Basics</span></a>
+    <a class="stage-item" data-target="sec2" href="#sec2"><span class="num">02</span><span class="label">Ecosystem Flow</span></a>
+    <a class="stage-item" data-target="sec3" href="#sec3"><span class="num">03</span><span class="label">Structure</span></a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="eyebrow">WISE Control Distributor Training</div>
+  <h1>Know Semiconductors,<br>Then You Can Sell Them.<br><em>Let's Start With The Basics.</em></h1>
+  <p class="lead">This material is an introductory training on the semiconductor industry for our distributors. It covers what a semiconductor is and how the industry is structured.</p>
+  <div class="blufp"><b>Bottom line.</b> The semiconductor process runs on a precision piping network that delivers ultra-high-purity (UHP) gas with zero margin for error. WISE Control's pressure gauges, switches, and transmitters are the safeguards that protect the pressure and flow throughout that network.</div>
+  <div class="hero-meta">
+    <div>Purpose <span>Industry understanding → Identify target customers → Product positioning</span></div>
+  </div>
+</section>
+
+<!-- ================= SECTION 1 ================= -->
+<section class="sec1" id="sec1">
+  <div class="kicker">01 — Basics</div>
+  <h2 class="sec-title fade-in">What Is a Semiconductor?</h2>
+  <div class="bluf fade-in"><b>Bottom line.</b> A semiconductor is a material with electrical properties between a conductor (which always carries current) and an insulator (which never does). By precisely controlling how much impurity is added and where, that material becomes a switch that turns electrical signals on and off — that switch is the chip.</div>
+
+  <div class="spectrum-wrap fade-in">
+    <svg viewBox="0 0 900 90" width="100%" style="max-width:900px;display:block;margin:0 auto;">
+      <defs>
+        <linearGradient id="resGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#E31E24"/>
+          <stop offset="50%" stop-color="#F2A63B"/>
+          <stop offset="100%" stop-color="#0B1F3A"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="34" width="900" height="10" rx="5" fill="url(#resGrad)"/>
+      <circle cx="20" cy="39" r="9" fill="#fff" stroke="#E31E24" stroke-width="3"/>
+      <circle cx="450" cy="39" r="9" fill="#fff" stroke="#F2A63B" stroke-width="3"/>
+      <circle cx="880" cy="39" r="9" fill="#fff" stroke="#0B1F3A" stroke-width="3"/>
+      <text x="20" y="70" font-family="IBM Plex Mono" font-size="11" fill="#55606E" text-anchor="middle">Low resistance</text>
+      <text x="450" y="70" font-family="IBM Plex Mono" font-size="11" fill="#55606E" text-anchor="middle">Controllable range</text>
+      <text x="880" y="70" font-family="IBM Plex Mono" font-size="11" fill="#55606E" text-anchor="middle">High resistance</text>
+    </svg>
+
+    <div class="material-row">
+      <div class="material-card">
+        <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#E31E24" opacity="0.15"/><circle cx="20" cy="20" r="9" fill="#E31E24"/></svg>
+        <div class="name">Conductor — Copper</div>
+        <div class="sub">Current always flows (wires, cabling)</div>
+      </div>
+      <div class="material-card">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" rx="4" fill="#F2A63B" opacity="0.18"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#F2A63B"/></svg>
+        <div class="name">Semiconductor — Silicon</div>
+        <div class="sub">Doping control turns the flow on and off (wafers)</div>
+      </div>
+      <div class="material-card">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="9" y="9" width="22" height="22" fill="none" stroke="#0B1F3A" stroke-width="2" opacity="0.4"/></svg>
+        <div class="name">Insulator — Glass</div>
+        <div class="sub">Current never flows (insulation)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="func-grid fade-in">
+    <div class="func-card"><div class="tag">Compute</div><h4>Logic</h4><p>The brain that processes information — CPUs, GPUs. Key players: Intel, TSMC (foundry)</p></div>
+    <div class="func-card"><div class="tag">Storage</div><h4>Memory</h4><p>Stores data — DRAM, NAND. Key players: Samsung, SK hynix, Micron</p></div>
+    <div class="func-card"><div class="tag">Sensing</div><h4>Sensor</h4><p>Converts external signals such as light or pressure into electrical signals</p></div>
+    <div class="func-card"><div class="tag">Control</div><h4>Power</h4><p>Semiconductors that convert and control electrical power</p></div>
+  </div>
+
+</section>
+
+<!-- ================= SECTION 2 ================= -->
+<section class="sec2" id="sec2">
+  <div class="kicker">02 — Ecosystem Flow</div>
+  <h2 class="sec-title fade-in">Industry Ecosystem Flow</h2>
+  <p class="eco-intro fade-in">The semiconductor industry isn't just about building one good chip — it's an ecosystem where (1) the chip → (2) the fab → (3) the industry are causally linked. The three links below trace this ecosystem from the inside out, showing how this flow connects to the infrastructure map, value chain map, and supply chain that follow.</p>
+
+  <div class="eco-grid fade-in">
+    <div class="eco-card c1">
+      <div class="eco-head">
+        <div class="eco-num">1</div>
+        <div><div class="eco-step-label">Step 1</div><h4>Inside the Chip: The 0/1 Switch</h4></div>
+      </div>
+      <div class="eco-chain">
+        <div class="eco-box"><b>Voltage</b><span>Input signal</span></div>
+        <div class="eco-arrow">→</div>
+        <div class="eco-box"><b>ON/OFF</b><span>Current control</span></div>
+        <div class="eco-arrow">→</div>
+        <div class="eco-box"><b>0/1</b><span>Digital data</span></div>
+        <div class="eco-arrow">→</div>
+        <div class="eco-box"><b>IC</b><span>Compute, store</span></div>
+      </div>
+      <p class="eco-text">Transistors on doped silicon switch current on and off. Repeated billions of times, this single action creates AI, memory, and sensor functions.</p>
+      <div class="eco-callout"><b>So where is this chip actually made?</b>Printing nanometer-scale circuits at usable yield requires an environment with zero dust and zero vibration. That takes us to the next link: the fab that actually builds the chip.</div>
+    </div>
+
+    <div class="eco-card c2">
+      <div class="eco-head">
+        <div class="eco-num">2</div>
+        <div><div class="eco-step-label">Step 2</div><h4>Inside the Fab: Cleanroom &amp; Sub-Fab</h4></div>
+      </div>
+      <div class="eco-grid-2x2">
+        <div class="eco-box"><b>RF/Fan</b><span>Filtering, HVAC, pressure control</span></div>
+        <div class="eco-box"><b>Cleanroom</b><span>Lithography, etch, and deposition tools process the wafer</span></div>
+        <div class="eco-box"><b>Sub-FAB</b><span>Gas, vacuum, cooling, exhaust, scrubbers</span></div>
+        <div class="eco-box"><b>Utility</b><span>Power, ultrapure water, wastewater, CDA, PCW</span></div>
+      </div>
+      <div class="eco-callout"><b>So why — and how much — does a fab get built?</b>Fabs don't expand on their own. New FAB investment only happens once demand from AI, EVs, and similar drivers pulls chip specs and volumes upward. That takes us to the final link: the industry-wide force that drives fab construction.</div>
+    </div>
+
+    <div class="eco-card c3">
+      <div class="eco-head">
+        <div class="eco-num">3</div>
+        <div><div class="eco-step-label">Step 3</div><h4>The Whole Industry: Demand Drives Investment</h4></div>
+      </div>
+      <div class="eco-chain">
+        <div class="eco-box"><b>AI</b><span>GPU, HBM</span></div>
+        <div class="eco-arrow">→</div>
+        <div class="eco-box"><b>FAB</b><span>CAPEX</span></div>
+        <div class="eco-arrow">→</div>
+        <div class="eco-box"><b>Equipment &amp; Materials</b><span>Tools, materials</span></div>
+        <div class="eco-arrow">→</div>
+        <div class="eco-box"><b>Instrumentation</b><span>Flow, pressure, gas</span></div>
+      </div>
+      <div class="eco-callout final"><b>Bottom line</b>Demand (3) expands the fab (2), and the fab builds the chip (1). Tracing these three links in reverse shows exactly where WISE Control's instrumentation opportunities come from.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 3 ================= -->
+<section class="sec3" id="sec3">
+  <div class="kicker">03 — Structure</div>
+  <h2 class="sec-title fade-in">Semiconductor Industry Structure — Who Are Our Potential Customers?</h2>
+  <div class="bluf fade-in"><b>Bottom line.</b> Semiconductor companies fall into four roles, and UHP instrumentation is used mainly in the FABs of <b>Foundries</b> and <b>IDMs</b> — the companies that actually process wafers. These two types are our core target customers.</div>
+
+  <div class="struct-grid fade-in">
+    <div class="struct-card">
+      <svg class="icon" viewBox="0 0 44 44"><rect x="10" y="10" width="24" height="24" rx="3" fill="none" stroke="#0B1F3A" stroke-width="2"/><path d="M17 4v6M27 4v6M17 34v6M27 34v6M4 17h6M4 27h6M34 17h6M34 27h6" stroke="#0B1F3A" stroke-width="2"/></svg>
+      <h4>Fabless</h4>
+      <div class="role">Design only, no manufacturing facilities</div>
+      <div class="brands">NVIDIA<br>AMD<br>Qualcomm</div>
+    </div>
+    <div class="struct-card target">
+      <div class="badge">TARGET</div>
+      <svg class="icon" viewBox="0 0 44 44"><rect x="6" y="16" width="32" height="22" rx="2" fill="none" stroke="#E31E24" stroke-width="2"/><path d="M12 16V8l6 6 6-8 6 8 6-6v8" fill="none" stroke="#E31E24" stroke-width="2"/></svg>
+      <h4>Foundry</h4>
+      <div class="role">Dedicated contract manufacturer — owns FABs</div>
+      <div class="brands">TSMC<br>Samsung Foundry<br>Intel Foundry</div>
+    </div>
+    <div class="struct-card target">
+      <div class="badge">TARGET</div>
+      <svg class="icon" viewBox="0 0 44 44"><rect x="8" y="8" width="14" height="14" rx="2" fill="none" stroke="#E31E24" stroke-width="2"/><rect x="22" y="22" width="14" height="14" rx="2" fill="none" stroke="#E31E24" stroke-width="2"/><path d="M22 15h-8M15 22v-8" stroke="#E31E24" stroke-width="2"/></svg>
+      <h4>IDM</h4>
+      <div class="role">Owns both design and manufacturing</div>
+      <div class="brands">Intel<br>Samsung<br>SK hynix</div>
+    </div>
+    <div class="struct-card">
+      <svg class="icon" viewBox="0 0 44 44"><rect x="10" y="14" width="24" height="18" rx="2" fill="none" stroke="#0B1F3A" stroke-width="2"/><path d="M10 20h24" stroke="#0B1F3A" stroke-width="2"/></svg>
+      <h4>OSAT</h4>
+      <div class="role">Packaging &amp; testing (back-end)</div>
+      <div class="brands">ASE Group<br>Amkor<br>JCET</div>
+    </div>
+  </div>
+</section>
+
+<footer>WISE CONTROL INC. — DISTRIBUTOR TRAINING MATERIAL · PORTLAND, USA · CONFIDENTIAL</footer>
+
+<script>
+  // Fade in sections on scroll
+  const items = document.querySelectorAll('.fade-in');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); } });
+  },{threshold:0.15});
+  items.forEach(i=>io.observe(i));
+
+  // Highlight active nav item
+  const navItems = document.querySelectorAll('.stage-item');
+  const sections = ['sec1','sec2','sec3'].map(id=>document.getElementById(id));
+  const navIO = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navItems.forEach(n=>n.classList.remove('active'));
+        const match = document.querySelector('.stage-item[data-target="'+entry.target.id+'"]');
+        if(match) match.classList.add('active');
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px'});
+  sections.forEach(s=>navIO.observe(s));
+</script>
+
+</body>
+</html>
